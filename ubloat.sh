@@ -2,6 +2,7 @@ sudo apt update
 sudo apt upgrade 
 
 gsettings set org.gnome.desktop.interface enable-animations false
+gsettings set org.gnome.shell.extensions.ding show-home false
 
 sudo apt install curl
 
