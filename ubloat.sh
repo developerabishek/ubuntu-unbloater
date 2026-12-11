@@ -120,3 +120,21 @@ sudo apt install util-linux-extra
 newgrp docker
 
 docker run hello-world
+
+cd /tmp
+wget https://dl.pstmn.io/download/latest/linux_64 -O postman.tar.gz
+
+sudo tar -xzf postman.tar.gz -C /opt
+
+sudo ln -sf /opt/Postman/app/Postman /usr/local/bin/postman
+
+sudo tee /usr/share/applications/postman.desktop > /dev/null <<'EOF'
+[Desktop Entry]
+Name=Postman
+Comment=API Development Environment
+Exec=/opt/Postman/app/Postman %U
+Icon=/opt/Postman/app/resources/app/assets/icon.png
+Terminal=false
+Type=Application
+Categories=Development;
+EOF
